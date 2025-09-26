@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Pasien</title>
+  <link rel="stylesheet" href="css/register.css">
+</head>
+<body>
+  <div class="container">
+    <div class="form-card">
+      <h1>Daftar Pasien</h1>
+      <p>Masukkan Nama Lengkap dan Password untuk melakukan pendaftaran</p>
+
+     <form method="POST" action="proses_daftar.php">
+  <label>Nama Lengkap</label>
+  <input type="text" name="nama_lengkap" required>
+
+  <label>Password</label>
+  <input type="password" name="password" required>
+
+  <label>Kode Pasien</label>
+  <input type="text" name="kode_pasien" required>
+
+  <label>Tempat Lahir</label>
+  <input type="text" name="tempat_lahir" required>
+
+  <label>Tanggal Lahir</label>
+<input type="text" name="tanggal_lahir" placeholder="dd-mm-yyyy" required>
+<small>Contoh: 13-07-2006</small>
+
+
+  <label>Alamat</label>
+  <input type="text" name="alamat" required>
+
+  <label>Nomor HP</label>
+  <input type="tel" name="nomorhp" required>
+
+  <label>Email</label>
+  <input type="email" name="email" required>
+
+  <label>Jenis Kelamin</label>
+  <label><input type="radio" name="gender" value="Pria" required> Pria</label>
+  <label><input type="radio" name="gender" value="Wanita"> Wanita</label>
+
+  <button type="submit">Submit</button>
+</form>
+
+
+    </div>
+  </div>
+</body>
+</html>

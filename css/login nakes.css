@@ -1,0 +1,94 @@
+/* Latar belakang gradient */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: url('../img/taman\ landscape.jpg');
+  background-size: 210vh auto;
+}
+
+/* Container pusat */
+.container {
+  width: 100%;
+  max-width: 900px;   
+  padding: 20px;
+}
+
+/* Kartu form */
+.form-card {
+  background-color: #f9fafb;
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.form-card h1 {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: #111827;
+}
+
+.form-card p {
+  margin-bottom: 20px;
+  color: #4b5563;
+}
+
+/* Form */
+form label {
+  display: block;
+  margin-top: 16px;
+  margin-bottom: 6px;
+  color: #111827;
+}
+
+form input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  outline: none;
+}
+
+form input[type="password"] {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  outline: none;
+}
+
+form button {
+  margin-top: 24px;
+  background-color: #15803d;
+  color: white;
+  padding: 10px 24px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+form button:hover {
+  background-color: #166534;
+}
+
+/* Link daftar */
+.register-link {
+  margin-top: 20px;
+  color: #374151;
+}
+
+.register-link a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.register-link a:hover {
+  text-decoration: underline;
+}

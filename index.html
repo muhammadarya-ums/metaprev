@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Diagnosa Sindrom Metabolik</title>
+  <link rel="stylesheet" href="css/stylecss.css" />
+</head>
+<body>
+  <header class="header-area">
+    <div class="header-content">
+      <div class="search-container">
+        <!-- Gradasi halus antara header dan body -->
+<div class="header-body-gradient"></div>
+  <span class="search-icon">🔍</span>
+  <input
+    type="text"
+    id="searchPasien"
+    placeholder="Cari nama pasien..."
+    oninput="cariPasien()"
+  />
+</div>
+      <h1 class="header-title">Metabolic Prevention</h1>
+  </header>
+
+  <!-- Form Input Data -->
+ <!-- Ganti bagian tengah dengan ini -->
+
+<!-- Form Input Data -->
+<section class="tengah">
+  <div class="form-container">
+
+    <!-- Dua form kecil di bawah -->
+    <div class="form-row">
+      <form class="form half-width">
+        <h2>Biodata Pasien</h2>
+        <div class="form-group">
+        <label>Nama Lengkap</label>
+        <input type="text" id="namalengkap" disabled>
+      </div>
+
+      <div class="form-group">
+        <label>Tempat, Tanggal Lahir</label>
+        <input type="text" id="ttl"  disabled>
+      </div>
+
+      <div class="form-group">
+        <label>Gender<label>
+        <input type="text" id="gender" disabled>
+      </div>
+
+      <div class="form-group">
+        <label>Alamat<label>
+        <input type="text" id="alamat" disabled>
+      </div>
+
+      <div class="form-group">
+        <label>Nomor HP</label>
+        <input type="text" id="nomorhp"  disabled>
+      </div>
+
+      <div class="form-group">
+        <label>Email</label>
+        <input type="number" id="email" disabled>
+      </div> 
+      </form>
+
+      <form class="form half-width-te">
+  <h2>Foto Pasien</h2>
+  <div class="foto-nakes">
+    <img id="fotoPasien" src="uploads/default.png" height="250px" alt="Foto Pasien">
+  </div>
+</form>
+
+
+
+    </div>
+  </div>
+</section>
+
+<!-- Form Input Data -->
+<section class="tengah">
+  <div class="form-container">
+
+<!-- Form untuk input Sindrom Metabolik -->
+<form id="inputSindrom" class="form half-width">
+  <input type="hidden" id="kode_pasien" name="kode_pasien">
+
+  <h2>Sindrom Metabolik</h2>
+
+  <div class="form-group">
+    <label>Lingkar Pinggang (cm)</label>
+    <input type="number" id="lkPinggang" name="lkPinggang" required>
+  </div>
+
+  <div class="form-group">
+    <label>Gula Darah Acak (mg/dl)</label>
+    <input type="number" id="gulaDarah" name="gulaDarah" required>
+  </div>
+
+  <div class="form-group">
+    <label>Tekanan Darah Sistolik (mmHg)</label>
+    <input type="number" id="tekananSistolik" name="tekananSistolik" required>
+  </div>
+
+  <div class="form-group">
+    <label>Tekanan Darah Diastolik (mmHg)</label>
+    <input type="number" id="tekananDiastolik" name="tekananDiastolik" required>
+  </div>
+
+  <div class="form-group">
+    <label>Trigliserida (mg/dl)</label>
+    <input type="number" id="trigliserida" name="trigliserida" required>
+  </div>
+
+  <div class="form-group">
+    <label>HDL Kolestrol (mg/dl)</label>
+    <input type="number" id="kolestrol" name="kolestrol" required>
+  </div>
+
+  <div class="form-group">
+    <label>Riwayat Penyakit</label>
+    <input type="text" name="riwayatpenyakit">
+  </div>
+
+  <div class="form-group">
+    <label>Gaya Hidup</label>
+    <input type="text" name="gayahidup">
+  </div>
+
+  <div class="form-group">
+    <label>Tinggi Badan</label>
+    <input type="number" id="tinggibadan" name="tinggibadan" required>
+  </div>
+
+  <div class="form-group">
+    <label>Berat Badan</label>
+    <input type="number" id="beratbadan" name="beratbadan" required>
+  </div>
+
+  <div class="form-group">
+    <label>Nama Tenaga Kesehatan</label>
+    <input type="text" id="namanakes" name="namanakes" required>
+  </div>
+
+  <div class="form-group">
+    <label>Pola Makan</label>
+    <input type="text" id="polamakan" name="polamakan" required>
+    <small>Contoh: Sehat/Tidak</small>
+  </div>
+    
+  <button type="submit">Simpan</button>
+</form>
+
+  <form class="form full-width" id="rekamMedikForm">
+  <h2>Rekam Medik</h2>
+
+  <table id="tabelRekamMedik">
+    <thead>
+      <tr>
+        <th>Diagnosa</th>
+        <th>Nilai</th>
+        <th>Tanggal</th>
+        <th>Petugas</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Hasil akan ditambahkan di sini -->
+    </tbody>
+  </table>
+</form>
+</section>
+
+  <!-- Output hasil -->
+  <section class="bawah">
+    <section id="results">
+      <h2>Hasil Diagnosa</h2>
+      <p>Hasil Anda akan ditampilkan di sini setelah Anda menyelesaikan tes.</p>
+    </section>
+  </section>
+
+  <footer>
+    <p>&copy; 2023 Tes Kepribadian. Semua hak dilindungi.</p>
+  </footer>
+
+  <!-- SCRIPT SEMUA DI SINI -->
+ <script>
+// Fungsi untuk ambil parameter URL
+function getParameterByName(name) {
+  const url = window.location.href;
+  name = name.replace(/[\[\]]/g, '\\$&');
+  const regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)');
+  const results = regex.exec(url);
+  if (!results) return null;
+  if (!results[2]) return '';
+  return decodeURIComponent(results[2].replace(/\+/g, ' '));
+}
+
+// Fungsi utama: cari dan isi biodata + rekam medis
+function cariPasien() {
+  const keyword = document.getElementById('searchPasien').value;
+
+  if (keyword.length < 2) return;
+
+  fetch('getpasien.php?nama=' + encodeURIComponent(keyword))
+    .then(response => response.json())
+    .then(data => {
+      if (data.error) {
+        alert(data.error);
+        return;
+      }
+
+      // Isi biodata pasien
+      document.getElementById('namalengkap').value = data.nama_lengkap;
+      document.getElementById('ttl').value = data.tempat_lahir + ', ' + data.tanggal_lahir;
+      document.getElementById('gender').value = data.gender;
+      document.getElementById('alamat').value = data.alamat;
+      document.getElementById('nomorhp').value = data.nomorhp;
+      document.getElementById('email').value = data.email;
+
+      // ✅ Tampilkan foto pasien
+document.getElementById('fotoPasien').src = data.foto_url;
+
+      // Set kode_pasien ke hidden input
+      document.getElementById('kode_pasien').value = data.kode_pasien;
+
+      // Tampilkan rekam medis pasien
+      ambilRekamMedis(data.kode_pasien);
+    })
+    .catch(error => console.error('Gagal fetch data pasien:', error));
+}
+
+
+// Fungsi ambil dan tampilkan rekam medis
+function ambilRekamMedis(kodePasien) {
+  fetch('getrekammedis.php?kode_pasien=' + encodeURIComponent(kodePasien))
+    .then(response => response.json())
+    .then(data => {
+      const tbody = document.querySelector('#tabelRekamMedik tbody');
+      tbody.innerHTML = '';
+
+      if (!data || data.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4">Belum ada data rekam medis</td></tr>';
+        return;
+      }
+
+      data.forEach(item => {
+  const row = document.createElement('tr');
+  row.innerHTML = `
+    <td><b>${item.hasil_diagnosa || 'Belum ada'}</b></td>
+    <td>
+      Lingkar Perut: ${item.lingkar_perut} cm<br>
+      Gula Darah: ${item.gula_darah_puasa} mg/dl<br>
+      Tekanan Darah: ${item.tekanan_sistolik}/${item.tekanan_diastolik} mmHg<br>
+      Trigliserida: ${item.trigliserida} mg/dl<br>
+      HDL: ${item.hdl_kolesterol} mg/dl<br>
+      Riwayat: ${item.riwayat_penyakit}<br>
+      Gaya Hidup: ${item.gaya_hidup}<br>
+      TB/BB: ${item.tinggi_badan} cm / ${item.berat_badan} kg <br>
+      Pola Makan: ${item.pola_makan}
+    </td>
+    <td>${item.tanggal_input}</td>
+    <td>${item.nama_petugas || '-'}</td>
+  `;
+  tbody.appendChild(row);
+});
+
+    })
+    .catch(error => {
+      console.error('Gagal fetch rekam medis:', error);
+    });
+}
+
+// Jika ada parameter nama di URL, otomatis fetch data pasien
+const namaPasien = getParameterByName('nama');
+if (namaPasien) {
+  document.getElementById('searchPasien').value = namaPasien;
+  cariPasien();
+}
+</script>
+<script>
+document.getElementById('inputSindrom').addEventListener('submit', function(e) {
+  e.preventDefault(); // cegah reload halaman
+
+  const kodePasien = document.getElementById('kode_pasien').value;
+  const lp = parseFloat(this.lkPinggang.value);
+  const gda = parseFloat(this.gulaDarah.value);
+  const tdSistolik = parseFloat(this.tekananSistolik.value);
+  const tdDiastolik = parseFloat(this.tekananDiastolik.value);
+  const trigliserida = parseFloat(this.trigliserida.value);
+  const hdl = parseFloat(this.kolestrol.value);
+  const tb = parseFloat(this.tinggibadan.value) / 100; // cm → m
+  const bb = parseFloat(this.beratbadan.value);
+  const namanakes = this.namanakes.value;
+  const polamakan = document.getElementById("polamakan").value;
+
+  // Hitung IMT
+  const imt = bb / (tb * tb);
+
+  // Data untuk API Flask
+  const dataPrediksi = {
+    "IMT": imt.toFixed(2),
+    "LP": lp,
+    "TD SISTOLIK": tdSistolik,
+    "TD DIASTOLIK": tdDiastolik,
+    "GDA": gda,
+    "HDL": hdl,
+    "Trigliserida": trigliserida
+  };
+
+  // 1️⃣ Kirim ke API Flask untuk prediksi
+  fetch("http://localhost:5000/predict", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(dataPrediksi)
+  })
+  .then(res => res.json())
+  .then(result => {
+    if (result.status === "ok") {
+      // Tampilkan hasil di halaman
+      document.querySelector("#results").innerHTML = `
+        <h2>Hasil Diagnosa</h2>
+        <p><b>Prediksi:</b> ${result.result.label}</p>
+      `;
+
+      // 2️⃣ Kirim data ke proses.php untuk simpan ke DB
+      const formData = new FormData();
+      formData.append("kode_pasien", kodePasien); // ✅ kirim kode pasien
+      formData.append("lkPinggang", lp);
+      formData.append("gulaDarah", gda);
+      formData.append("tekananSistolik", tdSistolik);
+      formData.append("tekananDiastolik", tdDiastolik);
+      formData.append("trigliserida", trigliserida);
+      formData.append("kolestrol", hdl);
+      formData.append("tinggibadan", tb * 100); // cm
+      formData.append("beratbadan", bb);
+      formData.append("riwayatpenyakit", this.riwayatpenyakit.value);
+      formData.append("gayahidup", this.gayahidup.value);
+      formData.append("polamakan", polamakan);
+      formData.append("hasil_prediksi", result.result.label); // simpan hasil ML
+
+      fetch('proses.php', {
+        method: 'POST',
+        body: formData
+      })
+      .then(res => res.json())
+      .then(dbRes => {
+        if (dbRes.success) {
+          alert('Data berhasil disimpan ke database!');
+          ambilRekamMedis(kodePasien); // update tabel rekam medis
+        } else {
+          alert('Gagal menyimpan ke DB: ' + dbRes.error);
+        }
+      })
+      .catch(err => {
+        console.error('Error simpan DB:', err);
+        alert('Terjadi kesalahan saat menyimpan ke DB');
+      });
+
+    } else {
+      document.querySelector("#results").innerHTML = `<p style="color:red;">Error: ${result.message}</p>`;
+    }
+  })
+  .catch(err => {
+    console.error("Error API Flask:", err);
+    document.querySelector("#results").innerHTML = `<p style="color:red;">Gagal menghubungi server Flask</p>`;
+  });
+});
+</script>
+
+<!-- Library Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+let chartInstance = null;
+
+function tampilkanDiagram(probabilitas) {
+  const ctx = document.getElementById('chartDiagnosa').getContext('2d');
+
+  // Kalau chart sudah ada, hapus dulu biar bisa update
+  if (chartInstance) {
+    chartInstance.destroy();
+  }
+
+  // Buat pie chart
+  chartInstance = new Chart(ctx, {
+    type: 'pie',
+    data: {
+      labels: Object.keys(probabilitas),  // label dari API
+      datasets: [{
+        data: Object.values(probabilitas), // nilai dari API
+        backgroundColor: ['#3366cc', '#dc3912', '#ff9900'] // warna tiap kategori
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position: 'right' }
+      }
+    }
+  });
+}
+
+
+</script>
+
+</body>
+</html>

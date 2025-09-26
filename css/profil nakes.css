@@ -1,0 +1,272 @@
+/* styles.css */
+
+/* Reset dasar */  
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Display', 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    line-height: 1.6;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 115vh;
+    margin: 0;
+    color: #333;
+  background-image: url("../img/taman landscape.jpg");
+    background-size: 210vh 1500px;
+}
+
+.header-area {
+    background: transparent;
+    color: rgb(0, 0, 0);
+    padding: 20px;
+    
+}
+
+/* Gradasi transisi antara header dan body */
+.header-body-gradient {
+  height: 40px;
+  background: linear-gradient(to bottom, #c4f0a0, #d4fc79); /* dari warna header ke warna body */
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 20px;
+}
+
+.header-title {
+    font-size: 30px;
+    font-weight: bold;
+    color: rgb(0, 0, 0);
+    text-align: center;
+    flex-grow: 1;
+}
+
+.search-container {
+    position: relative;
+    background-color: white;
+    border-radius: 8px;
+    padding: 8px 12px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    max-width: 300px;
+    flex-shrink: 0;
+}
+
+.search-container input {
+    width: 100%;
+    background-color: white;
+    border: none;
+    outline: none;
+    color: #333;
+    font-size: 16px;
+    padding-left: 28px;
+}
+
+.search-icon {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    color: #888;
+    pointer-events: none;
+    font-size: 16px;
+}
+
+.tengah {
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 800px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    min-height: 300px;
+    font-size: 18px;
+}
+
+/* Styling untuk label pertanyaan */
+.tengah .question {
+    margin-top: 15px;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 16px;
+    color: #333;
+}
+
+/* Styling untuk input teks */
+.tengah input[type="text"] {
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+    background-color: #f9fafb;
+    transition: border-color 0.3s ease;
+    box-sizing: border-box;
+    margin-bottom: 15px;
+}
+
+.tengah input[type="text"]:focus {
+    border-color: #198754;
+    background-color: white;
+}
+
+/* Styling tombol */
+.tengah button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    background-color: #198754;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.tengah button:hover {
+    background-color: #145c3d;
+}
+
+
+
+.bawah {
+    padding: 60px;
+    margin: 20px auto;
+    max-width: 800px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    font-size: 18px;
+}
+
+h2 {
+    margin-bottom: 15px;
+    color: #198754;
+}
+
+.question {
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+footer {
+    text-align: center;
+    padding: 10px 0;
+    background: #198754;
+    color: white;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+}
+
+/* === Struktur Form Section (1 besar atas, 2 sejajar bawah) === */
+.form-container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.form {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+  color: #333;
+}
+
+.form h2 {
+  margin-bottom: 15px;
+  font-size: 20px;
+  color: #198754;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  background-color: #f9f9f9;
+  box-sizing: border-box;
+}
+
+button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  background-color: #198754;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #145c3d;
+}
+
+.form-row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.half-width {
+  flex: 1;
+  min-width: 300px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #4CAF50; /* hijau */
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-family: sans-serif;
+  }
+
+  .btn:hover {
+    background-color: #45a049;
+  }

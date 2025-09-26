@@ -1,0 +1,93 @@
+/* Reset dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to right, #e0f2f1, #fef9e7); /* Hijau ke kuning */
+    background-image: url('../img/taman\ landscape.jpg');
+    background-size: 210vh auto;
+}
+
+/* Container utama */
+.login-container {
+    background-color: #f8f9fa;
+    padding: 2.5rem 2rem;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+}
+
+/* Judul */
+.login-container h2 {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 1.2rem;
+    color: #212529;
+    text-align: left;
+}
+
+/* Input group */
+.input-group {
+    margin-bottom: 1rem;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid #ced4da;
+    font-size: 14px;
+    transition: border-color 0.3s ease;
+}
+
+.input-group input:focus {
+    border-color: #198754;
+    outline: none;
+}
+
+/* Checkbox Remember Me */
+.remember-me {
+    margin-bottom: 1rem;
+    font-size: 14px;
+    color: #495057;
+}
+
+/* Tombol utama */
+.input-group {
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.button {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #4CAF50; /* Warna hijau */
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+.button:hover {
+    background-color: #45a049; /* Warna saat hover */
+}
+
+
+/* Link tambahan */
+.links {
+    margin-top: 1rem;
+    text-align: center;
+    font-size: 14px;
+}
+
+

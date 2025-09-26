@@ -1,0 +1,11 @@
+body {
+    line-height: 1.6;
+    background-image: url("img/background\ dashum.png");
+    background-repeat: no-repeat;
+    color: #333;
+    font-size: 25px;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background-size: 100% 150%;
+}
